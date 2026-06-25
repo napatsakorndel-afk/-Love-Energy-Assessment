@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Energy Assessment | ค้นหาพลังแห่งความรักในตัวคุณ</title>
+    <meta name="description" content="แบบทดสอบจิตวิทยาเพื่อค้นหา 'พลังแห่งความรัก' ของคุณ เปรียบเทียบกับพลังงานธรรมชาติ (ดิน, ต้นไม้, สายลม, ดวงตะวัน) โดยอิงทฤษฎี Love Styles ของ John Lee">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background elements for natural aesthetic -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Leaves particle container -->
+    <div id="leaves-container"></div>
+
+    <!-- Floating Audio Control -->
+    <button id="audio-toggle" class="audio-toggle" aria-label="เปิด/ปิดเสียงดนตรีป่าธรรมชาติ">
+        <i class="fa-solid fa-volume-xmark"></i>
+    </button>
+
+    <main class="app-container">
+        <!-- 1. Welcome Screen -->
+        <section id="welcome-screen" class="screen active">
+            <div class="card glassmorphism text-center">
+                <div class="icon-header">
+                    <i class="fa-solid fa-compass-drafting nature-icon glow-pulse"></i>
+                </div>
+                <h1 class="main-title">แบบทดสอบพลังแห่งความรัก</h1>
+                <p class="subtitle">ยินดีต้อนรับสู่พื้นที่ปลอดภัย</p>
+                <div class="narrative-text">
+                    <p>ยินดีต้อนรับกลับจากการเดินทางหลบหนีความวุ่นวายเข้าสู่ผืนป่าธรรมชาตินะเธอ...</p>
+                    <p>ที่แห่งนี้คือธรรมชาติจริงที่คอยโอบอุ้มเยียวยาเราทุกคน ความรักในตัวเธอก็เปรียบดั่งพลังงานธรรมชาติอันอบอุ่นและมีชีวิตชีวาที่ซ่อนอยู่ในตัวเธอเสมอ</p>
+                    <p>มาร่วมก้าวเดินไปกับทริปสั้นๆ ตอบคำถามจำลองสถานการณ์จริงในป่า 6 ข้อ เพื่อสะท้อนดูว่าพลังงานธรรมชาติแบบใดที่กำลังหล่อเลี้ยงหัวใจของเธออยู่ในขณะนี้...</p>
+                </div>
+                <button id="start-btn" class="btn btn-primary">
+                    <span>เริ่มต้นการเดินทาง</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <div class="card glassmorphism">
+                <div class="quiz-header">
+                    <div class="progress-container">
+                        <div class="progress-bar-bg">
+                            <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <span id="progress-text" class="progress-text">คำถามที่ 1 จาก 6</span>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <h2 id="question-text" class="question-text">คำถามกำลังโหลด...</h2>
+                </div>
+                
+                <div id="choices-container" class="choices-container">
+                    <!-- Choices will be rendered here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Result Screen -->
+        <section id="result-screen" class="screen">
+            <div class="card glassmorphism result-card">
+                <!-- Inner Reveal Card -->
+                <div class="result-header text-center">
+                    <span class="badge">ผลสะท้อนจากการเดินทางในผืนป่าธรรมชาติ</span>
+                    <h2 class="section-title">The Reveal</h2>
+                    <p id="reveal-text" class="reveal-intro">สายลมได้พัดพาคำตอบของเธอ...</p>
+                </div>
+
+                <!-- Element Character Reflection -->
+                <div class="result-body">
+                    <div class="element-showcase text-center">
+                        <div class="element-icon-wrapper" id="element-icon-container">
+                            <i class="fa-solid fa-seedling element-main-icon"></i>
+                        </div>
+                        <h3 id="element-name" class="element-title">พลังงานธรรมชาติ</h3>
+                    </div>
+
+                    <div class="reflection-box">
+                        <h4 class="box-title"><i class="fa-solid fa-signature"></i> The Reflection | บทวิเคราะห์พลังแห่งความรัก</h4>
+                        <div id="reflection-content" class="box-content text-justify">
+                            คำอธิบายตัวตนและความรักของเธอ...
+                        </div>
+                    </div>
+
+                    <div class="guidance-box">
+                        <h4 class="box-title"><i class="fa-solid fa-leaf"></i> The Guidance | คำแนะนำจากธรรมชาติ</h4>
+                        <div id="guidance-content" class="box-content text-justify">
+                            คำแนะนำสำหรับตัวเธอในการประคับประคองจิตใจ...
+                        </div>
+                    </div>
+
+                    <div class="soulmatch-box">
+                        <h4 class="box-title"><i class="fa-solid fa-heart-pulse"></i> Soul Match | การจับคู่พลังงานสมดุลย์</h4>
+                        <div id="soulmatch-content" class="box-content text-justify">
+                            คู่พลังงานที่เหมาะสมและเกื้อกูลกัน...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer (The Embrace) -->
+                <div class="embrace-box text-center">
+                    <p class="embrace-text">
+                        "ไม่ว่าชีวิตจะผ่านประสบการณ์ใดมา ขอให้วันนี้... เธอจับมือกับตัวเองในเมื่อวาน จับมือกับตัวเองในอนาคต ผสานมือกันในปัจจุบัน โอบกอดหัวใจตัวเองไว้ เฝ้าสังเกตมันด้วยความอ่อนโยน ใช้พลังแห่งรักที่ค้นพบ หล่อเลี้ยงหัวใจตัวเองให้ชุ่มชื่น... แล้วเมื่อวันนั้นมาถึง ค่อยๆ ส่งต่อพลังงานที่แสนดีนี้ไปเผื่อแผ่และโอบกอดคนรอบข้างต่อไปนะ"
+                    </p>
+                </div>
+
+                <div class="text-center actions-container">
+                    <button id="restart-btn" class="btn btn-secondary">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>เริ่มต้นการเดินทางอีกครั้ง</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Developer Credits Footer -->
+        <footer class="app-footer text-center">
+            <p>พัฒนาโดย <span class="developer-name">Dell Napatsakorn Klinfueang</span></p>
+            <p class="app-reference">อ้างอิงแนวคิดทฤษฎีรูปแบบความรัก (Love Styles) ของ John Alan Lee</p>
+            <p class="app-disclaimer">*แบบประเมินนี้จัดทำขึ้นเพื่อการเรียนรู้และทำความเข้าใจตัวเองเบื้องต้นเท่านั้น อาจมีข้อผิดพลาด โปรดพิจารณาด้วยความอ่อนโยนและใช้วิจารณญาณนะเธอ</p>
+        </footer>
+    </main>
+
+    <!-- App Logic script -->
+    <script src="app.js"></script>
+</body>
+</html>
